@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F8F9FC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F3F8;
+  --text-primary: #171923;
+  --text-secondary: #737B8C;
+  --accent-subtle: #F0EFFF;
+  --border-subtle: #E9EAF0;
+}
+
+.dark {
+  --bg-canvas: #0F1117;
+  --bg-surface: #161922;
+  --bg-subtle: #1D212D;
+  --text-primary: #F1F3F9;
+  --text-secondary: #8F96A9;
+  --accent-subtle: rgba(99, 91, 235, 0.16);
+  --border-subtle: #242836;
+}
+
+@layer base {
+  html {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(115, 123, 140, 0.25);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(115, 123, 140, 0.45);
+  }
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn 150ms ease-out;
+}

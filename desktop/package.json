@@ -1,0 +1,68 @@
+{
+  "name": "voxa-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Electron desktop shell for Voxa",
+  "main": "main.js",
+  "scripts": {
+    "start": "node scripts/launch-electron.js",
+    "dev": "concurrently -k -n VITE,ELECTRON -c cyan,green \"npm --prefix ../frontend run dev\" \"wait-on http://127.0.0.1:5173 && cross-env NODE_ENV=development node scripts/launch-electron.js\"",
+    "build:frontend": "npm --prefix ../frontend run build",
+    "start:prod": "npm run build:frontend && cross-env NODE_ENV=production node scripts/launch-electron.js",
+    "test:smoke": "cross-env NODE_ENV=production PHASE1_SMOKE_TEST=1 node scripts/launch-electron.js",
+    "test:e2e": "cross-env NODE_ENV=production FULL_E2E_TEST=1 node scripts/launch-electron.js",
+    "test:voice-e2e": "cross-env NODE_ENV=production VOICE_E2E_TEST=1 node scripts/launch-electron.js",
+    "test:voice": "node tests/test-voice.js",
+    "test:auth": "node tests/test-auth-vault.js",
+    "test:auth-e2e": "cross-env NODE_ENV=production AUTH_E2E_TEST=1 node scripts/launch-electron.js",
+    "dist:win": "npm run build:frontend && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.voxa.assistant",
+    "productName": "Voxa",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/icon.png",
+      "!tests/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/dist",
+        "to": "frontend/dist"
+      },
+      {
+        "from": "../backend/dist/assistant-backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "wait-on": "^8.0.1"
+  }
+}
